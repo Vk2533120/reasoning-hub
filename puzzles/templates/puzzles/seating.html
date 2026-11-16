@@ -1,0 +1,68 @@
+{% extends "puzzles/base.html" %}
+{% load static %}
+
+{% block title %}{{ puzzle.title }}{% endblock %}
+
+{% block content %}
+<h1>{{ puzzle.title }}</h1>
+<p class="subtitle">{{ puzzle.description }}</p>
+
+<!-- data for the JavaScript (URLs and CSRF token) -->
+<div id="game"
+     data-check-url="{% url 'check_answer' puzzle.pk %}"
+     data-csrf="{{ csrf_token }}"
+     data-next-url="{% if next_puzzle %}{% url 'seating_detail' next_puzzle.pk %}{% endif %}"
+     data-home-url="{% url 'home' %}">
+
+  <div class="layout">
+    <!-- clues -->
+    <aside class="clues">
+      <h2>Clues</h2>
+      <ol>
+        {% for clue in clues %}
+          <li id="clue-{{ clue.id }}" data-clue-id="{{ clue.id }}">{{ clue.text }}</li>
+        {% endfor %}
+      </ol>
+    </aside>
+
+    <!-- seats and names -->
+    <section class="board">
+      <div class="seats" id="seats">
+        {% for n in seats %}
+          <div class="seat-wrap">
+            <div class="seat" data-seat="{{ n }}"></div>
+            <span class="seat-label">Seat {{ n }}</span>
+          </div>
+        {% endfor %}
+      </div>
+
+      <p class="hint-text">Drag a name onto a seat. Drop it back here to remove it.</p>
+      <div class="pool" id="pool">
+        {% for name in people %}
+          <div class="chip" draggable="true" data-name="{{ name }}">{{ name }}</div>
+        {% endfor %}
+      </div>
+
+      <div class="actions">
+        <button id="reset-btn" class="btn secondary">Reset</button>
+        <button id="submit-btn" class="btn">Submit</button>
+      </div>
+      <p id="message" class="message"></p>
+    </section>
+  </div>
+
+  <!-- success popup -->
+  <div id="win-overlay" class="overlay hidden">
+    <div class="win-box">
+      <h2>🎉 Correct!</h2>
+      <div id="stars" class="stars"></div>
+      <p id="win-text"></p>
+      <button id="next-btn" class="btn">Next puzzle</button>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'puzzles/js/seating.js' %}"></script>
+{% endblock %}

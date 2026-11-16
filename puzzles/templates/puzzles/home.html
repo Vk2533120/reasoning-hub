@@ -1,0 +1,18 @@
+{% extends "puzzles/base.html" %}
+
+{% block content %}
+<h1>Seating Arrangement</h1>
+<p class="subtitle">Pick a puzzle and seat everyone correctly.</p>
+
+<div class="level-grid">
+  {% for puzzle in puzzles %}
+    <a class="level-card {{ puzzle.difficulty }}" href="{% url 'seating_detail' puzzle.pk %}">
+      <span class="level-number">{{ puzzle.order }}</span>
+      <span class="level-title">{{ puzzle.title }}</span>
+      <span class="level-diff">{{ puzzle.get_difficulty_display }}</span>
+    </a>
+  {% empty %}
+    <p>No puzzles yet. Run <code>python manage.py seed_puzzles</code>.</p>
+  {% endfor %}
+</div>
+{% endblock %}

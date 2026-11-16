@@ -1,0 +1,18 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{% block title %}Reasoning Hub{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'puzzles/css/game.css' %}">
+</head>
+<body>
+  <header class="topbar">
+    <a href="{% url 'home' %}" class="brand">🧠 Reasoning Hub</a>
+  </header>
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

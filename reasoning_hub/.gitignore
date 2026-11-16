@@ -1,0 +1,13 @@
+# virtual environment
+venv/
+
+# python cache
+__pycache__/
+*.pyc
+
+# local database (each person creates their own)
+db.sqlite3
+
+# secrets and editor files
+.env
+.vscode/

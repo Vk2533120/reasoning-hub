@@ -1,0 +1,86 @@
+/* ---------- base ---------- */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #f4f1fb;
+  color: #2b2a35;
+}
+.topbar { background: #5b3fd1; padding: 14px 32px; }
+.brand { color: #fff; font-size: 20px; font-weight: 700; text-decoration: none; }
+.container { max-width: 1000px; margin: 28px auto; padding: 0 20px; }
+.subtitle { color: #5f5c70; margin-top: -8px; }
+
+/* ---------- level map ---------- */
+.level-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+.level-card {
+  background: #fff; border-radius: 14px; padding: 18px; text-decoration: none; color: inherit;
+  display: flex; flex-direction: column; gap: 6px; border-top: 6px solid #5b3fd1;
+  box-shadow: 0 2px 8px rgba(0,0,0,.08); transition: transform .15s;
+}
+.level-card:hover { transform: translateY(-4px); }
+.level-card.easy { border-top-color: #2ea66b; }
+.level-card.medium { border-top-color: #e69b1e; }
+.level-card.hard { border-top-color: #d6403f; }
+.level-number { font-size: 28px; font-weight: 800; }
+.level-diff { font-size: 13px; color: #6d6a80; }
+
+/* ---------- puzzle layout ---------- */
+.layout { display: grid; grid-template-columns: 300px 1fr; gap: 24px; align-items: start; }
+.clues { background: #fff; border-radius: 14px; padding: 8px 20px 16px; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+.clues li { margin: 10px 0; padding: 6px 8px; border-radius: 8px; line-height: 1.4; }
+.clues li.failed { background: #fde4e4; color: #b3261e; font-weight: 600; }
+
+.board { background: #fff; border-radius: 14px; padding: 24px; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+
+/* ---------- seats ---------- */
+.seats { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.seat-wrap { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.seat {
+  width: 100px; height: 70px; border: 3px dashed #b9afe6; border-radius: 14px 14px 6px 6px;
+  background: #efeafc; display: flex; align-items: center; justify-content: center;
+  transition: background .15s, border-color .15s;
+}
+.seat.over, .pool.over { background: #e1d8ff; border-color: #5b3fd1; }
+.seat-label { font-size: 12px; color: #7a768c; }
+
+/* ---------- name chips ---------- */
+.hint-text { text-align: center; color: #7a768c; font-size: 14px; margin-top: 28px; }
+.pool {
+  min-height: 70px; padding: 12px; border: 2px dashed #d8d3ea; border-radius: 12px;
+  display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; align-items: center;
+}
+.chip {
+  background: #5b3fd1; color: #fff; padding: 10px 16px; border-radius: 22px;
+  font-weight: 600; cursor: grab; user-select: none; box-shadow: 0 2px 4px rgba(0,0,0,.2);
+}
+.chip.dragging { opacity: .4; }
+
+/* ---------- buttons and messages ---------- */
+.actions { display: flex; justify-content: center; gap: 12px; margin-top: 24px; }
+.btn {
+  background: #5b3fd1; color: #fff; border: none; padding: 12px 28px; border-radius: 10px;
+  font-size: 16px; font-weight: 600; cursor: pointer;
+}
+.btn:hover { background: #4a31b3; }
+.btn.secondary { background: #e4e0f2; color: #3a3560; }
+.btn.secondary:hover { background: #d5cfea; }
+.message { text-align: center; min-height: 24px; font-weight: 600; }
+.message.error { color: #b3261e; }
+
+/* ---------- shake animation (wrong answer) ---------- */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-8px); }
+  40%, 80% { transform: translateX(8px); }
+}
+.shake { animation: shake .4s; }
+
+/* ---------- success popup ---------- */
+.overlay {
+  position: fixed; inset: 0; background: rgba(30, 20, 60, .6);
+  display: flex; align-items: center; justify-content: center;
+}
+.overlay.hidden { display: none; }
+.win-box { background: #fff; border-radius: 18px; padding: 32px 48px; text-align: center; }
+.stars { font-size: 36px; margin: 8px 0; }
