@@ -1,0 +1,72 @@
+{% extends "puzzles/base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<h1>Your Dashboard</h1>
+<p class="subtitle">Hi {{ user.username }}, here is how your practice is going.</p>
+
+<!-- continue where you left off -->
+{% if continue_url %}
+  <div class="continue-box">
+    <div>
+      <strong>Pick up where you left off</strong><br>
+      <span>{{ continue_name }}</span>
+    </div>
+    <a class="btn" href="{{ continue_url }}">Continue &rarr;</a>
+  </div>
+{% elif total_items and solved_items == total_items %}
+  <div class="continue-box done">🏆 You have solved every problem. Great work!</div>
+{% endif %}
+
+<!-- summary numbers -->
+<div class="stat-grid">
+  <div class="stat-card">
+    <div class="stat-value">{{ solved_items }}/{{ total_items }}</div>
+    <div class="stat-label">Problems solved</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value">⭐ {{ stars }}/{{ max_stars }}</div>
+    <div class="stat-label">Stars earned</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value">{% if accuracy is not None %}{{ accuracy }}%{% else %}-{% endif %}</div>
+    <div class="stat-label">Accuracy</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-value">{{ attempts }}</div>
+    <div class="stat-label">Total attempts</div>
+  </div>
+</div>
+
+<!-- progress per category -->
+<div class="panel">
+  <h2>Progress by category</h2>
+  {% for row in rows %}
+    <div class="cat-row">
+      <div class="cat-head">
+        <a href="{% url 'category_detail' row.category.slug %}">{{ row.category.icon }} {{ row.category.name }}</a>
+        <span>{{ row.solved }}/{{ row.total }} solved &middot; ⭐ {{ row.stars }}/{{ row.max_stars }}</span>
+      </div>
+      <div class="bar"><div class="bar-fill" style="width: {{ row.percent }}%"></div></div>
+    </div>
+  {% empty %}
+    <p>No categories yet.</p>
+  {% endfor %}
+</div>
+
+<!-- recent activity -->
+<div class="panel">
+  <h2>Recent activity</h2>
+  <ul class="recent">
+    {% for item in recent %}
+      <li>
+        <span>{% if item.correct %}✅{% else %}❌{% endif %} {{ item.label }}</span>
+        <span class="when">{{ item.when|timesince }} ago</span>
+      </li>
+    {% empty %}
+      <li>No activity yet. Pick a category and start solving!</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

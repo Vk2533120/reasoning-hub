@@ -1,0 +1,25 @@
+{% extends "puzzles/base.html" %}
+
+{% block title %}{{ category.name }}{% endblock %}
+
+{% block content %}
+<p><a href="{% url 'home' %}">&larr; All categories</a></p>
+<h1>{{ category.icon }} {{ category.name }}</h1>
+<p class="subtitle">{{ category.description }}</p>
+
+<div class="level-grid">
+  {% for item in items %}
+    {% if category.kind == "seating" %}
+      <a class="level-card {{ item.difficulty }}" href="{% url 'seating_detail' item.pk %}">
+    {% else %}
+      <a class="level-card {{ item.difficulty }}" href="{% url 'question_detail' item.pk %}">
+    {% endif %}
+      <span class="level-number">{{ item.order }}</span>
+      <span class="level-title">{{ item.title }}</span>
+      <span class="level-diff">{{ item.get_difficulty_display }}</span>
+    </a>
+  {% empty %}
+    <p>No problems in this category yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}

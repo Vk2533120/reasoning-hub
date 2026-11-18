@@ -1,18 +1,19 @@
 {% extends "puzzles/base.html" %}
 
 {% block content %}
-<h1>Seating Arrangement</h1>
-<p class="subtitle">Pick a puzzle and seat everyone correctly.</p>
+<h1>Reasoning Practice</h1>
+<p class="subtitle">Choose a category and start solving.</p>
 
 <div class="level-grid">
-  {% for puzzle in puzzles %}
-    <a class="level-card {{ puzzle.difficulty }}" href="{% url 'seating_detail' puzzle.pk %}">
-      <span class="level-number">{{ puzzle.order }}</span>
-      <span class="level-title">{{ puzzle.title }}</span>
-      <span class="level-diff">{{ puzzle.get_difficulty_display }}</span>
+  {% for category in categories %}
+    <a class="level-card category" href="{% url 'category_detail' category.slug %}">
+      <span class="cat-icon">{{ category.icon }}</span>
+      <span class="level-title">{{ category.name }}</span>
+      <span class="level-diff">{{ category.description }}</span>
+      <span class="cat-count">{{ category.item_count }} problems</span>
     </a>
   {% empty %}
-    <p>No puzzles yet. Run <code>python manage.py seed_puzzles</code>.</p>
+    <p>No categories yet. Run <code>python manage.py seed_content</code>.</p>
   {% endfor %}
 </div>
 {% endblock %}

@@ -5,8 +5,7 @@ const seats = document.querySelectorAll(".seat");
 const message = document.getElementById("message");
 const overlay = document.getElementById("win-overlay");
 
-let dragged = null;      // the chip currently being dragged
-let wrongAttempts = 0;   // used to calculate stars
+let dragged = null; // the chip currently being dragged
 
 // ---------- drag and drop ----------
 
@@ -84,9 +83,9 @@ document.getElementById("submit-btn").addEventListener("click", async () => {
   const result = await response.json();
 
   if (result.correct) {
-    showWin();
+    // stars and mistakes come from the server
+    showWin(result.stars, result.mistakes);
   } else {
-    wrongAttempts += 1;
     showWrong(result.failed_clue_ids);
   }
 });
@@ -107,18 +106,16 @@ function showWrong(failedIds) {
   seatsBox.classList.add("shake");
 }
 
-function showWin() {
-  // 3 stars for a first-try win, 2 for up to 2 mistakes, otherwise 1
-  const stars = wrongAttempts === 0 ? 3 : wrongAttempts <= 2 ? 2 : 1;
+function showWin(stars, mistakes) {
   document.getElementById("stars").textContent = "⭐".repeat(stars) + "☆".repeat(3 - stars);
   document.getElementById("win-text").textContent =
-    wrongAttempts === 0 ? "Solved on the first try!" : `Solved after ${wrongAttempts} wrong attempt(s).`;
+    mistakes === 0 ? "Solved on the first try!" : `Solved after ${mistakes} wrong attempt(s).`;
 
   const nextBtn = document.getElementById("next-btn");
   if (game.dataset.nextUrl) {
     nextBtn.onclick = () => (window.location.href = game.dataset.nextUrl);
   } else {
-    nextBtn.textContent = "Back to all puzzles";
+    nextBtn.textContent = "Back to the category";
     nextBtn.onclick = () => (window.location.href = game.dataset.homeUrl);
   }
   overlay.classList.remove("hidden");

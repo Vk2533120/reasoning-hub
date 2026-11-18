@@ -1,0 +1,43 @@
+{% extends "puzzles/base.html" %}
+{% load static %}
+
+{% block title %}{{ category.name }}{% endblock %}
+
+{% block content %}
+<p><a href="{% url 'category_detail' category.slug %}">&larr; {{ category.name }}</a></p>
+<p class="subtitle">Question {{ question.order }} of {{ total }} &middot; {{ question.get_difficulty_display }}</p>
+
+<!-- data for the JavaScript (URLs and CSRF token) -->
+<div id="quiz"
+     data-check-url="{% url 'check_question' question.pk %}"
+     data-csrf="{{ csrf_token }}"
+     data-next-url="{% if next_question %}{% url 'question_detail' next_question.pk %}{% endif %}"
+     data-back-url="{% url 'category_detail' category.slug %}">
+
+  <div class="q-box">
+    <h2 class="q-text">{{ question.text|linebreaksbr }}</h2>
+
+    <div class="options" id="options">
+      {% for option in question.options %}
+        <button type="button" class="option" data-index="{{ forloop.counter0 }}">
+          <span class="option-letter">{{ forloop.counter0|add:"1" }}</span> {{ option }}
+        </button>
+      {% endfor %}
+    </div>
+
+    <div class="actions">
+      <button id="submit-btn" class="btn">Submit</button>
+    </div>
+    <p id="message" class="message"></p>
+
+    <div id="explanation" class="explanation hidden"></div>
+    <div class="actions">
+      <button id="next-btn" class="btn hidden">Next question</button>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'puzzles/js/question.js' %}"></script>
+{% endblock %}

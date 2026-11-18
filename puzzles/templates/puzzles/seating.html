@@ -12,7 +12,7 @@
      data-check-url="{% url 'check_answer' puzzle.pk %}"
      data-csrf="{{ csrf_token }}"
      data-next-url="{% if next_puzzle %}{% url 'seating_detail' next_puzzle.pk %}{% endif %}"
-     data-home-url="{% url 'home' %}">
+     data-home-url="{{ back_url }}">
 
   <div class="layout">
     <!-- clues -->
