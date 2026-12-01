@@ -1,5 +1,16 @@
 # Reasoning Hub 🧠
 
+
+The project I'm most proud of is a reasoning practice platform I built with Django. It started with seating arrangement puzzles.
+
+The problem: Students preparing for competitive exams face reasoning questions like seating arrangement, blood relations, and direction sense. Normally they solve these on paper, drawing diagrams by hand. That's slow, it's easy to make mistakes, and when the answer is wrong they don't know where they went wrong. There's also no easy way to track progress.
+
+My solution: A web app where the student solves the puzzle on screen. For seating arrangement, they drag and drop people into seats, click submit, and the app checks the arrangement against the puzzle's conditions. If it's wrong, they rearrange and try again. So they get instant feedback and don't need pen and paper.
+
+What I built: The first version had 10 seating puzzles with rows-only seating. Then I extended it with four categories (seating, blood relations, number series, direction sense), user accounts, and a dashboard showing progress. In Django, I used models to store puzzles and attempts, validation logic to check answers on the server, and a drag-and-drop frontend.
+
+What's next: I'm planning to make direction sense and blood relations interactive too, with the student drawing the path or building the family tree on screen
+
 A drag-and-drop reasoning puzzle game built with Django. Seat everyone correctly using the clues. Wrong answers highlight the clues that failed, so you can rearrange and try again.
 
 ## Features
