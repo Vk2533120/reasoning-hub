@@ -1,5 +1,11 @@
 # Reasoning Hub 🧠
 
+<img width="1915" height="886" alt="image" src="https://github.com/user-attachments/assets/dd41b698-0774-4750-9334-a553a96fdddd" />
+
+
+<img width="1908" height="862" alt="image" src="https://github.com/user-attachments/assets/f95b9ed6-f897-4510-a5f5-d6eebf92a019" />
+
+
 
 The project I'm most proud of is a reasoning practice platform I built with Django. It started with seating arrangement puzzles.
 
